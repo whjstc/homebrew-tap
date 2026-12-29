@@ -15,7 +15,19 @@ brew services start whjstc/tap/uu-clipboard-fix
 
 可继续开启 UU 的双向剪贴板同步。修复时使用 macOS 的 `currentHostOnly`，苹果通用剪贴板不会转发这次写回。UU 自行处理同步，工具对重复回写限流。遇到真实路径、文件名、文件承诺、多文件或未知格式时，工具跳过整次修复。如果 UU 把图片文件和截图表示得完全一样，程序无法区分两者。
 
-停止服务并取消登录自启可执行 `brew services stop whjstc/tap/uu-clipboard-fix`。
+### 停止服务与卸载
+
+停止后台服务并取消登录自启，保留程序供以后使用。
+
+```sh
+brew services stop whjstc/tap/uu-clipboard-fix
+```
+
+如需卸载，停止服务后再执行以下命令。设置 `HOMEBREW_NO_AUTOREMOVE=1` 可避免这次卸载时自动清理其他依赖。
+
+```sh
+HOMEBREW_NO_AUTOREMOVE=1 brew uninstall whjstc/tap/uu-clipboard-fix
+```
 
 ## How do I install these formulae?
 
